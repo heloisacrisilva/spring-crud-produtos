@@ -1,16 +1,23 @@
 package com.adas.crud_produtos.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class ProdutoModel {
+
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long id;
     private String nome;
     private double preco;
     private String categoria;
-    private boolean ativo;
+
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private Boolean ativo;
 
     public ProdutoModel() {
     }
 
-    public ProdutoModel(boolean ativo, String categoria, double preco, String nome, Long id) {
+    public ProdutoModel(Boolean ativo, String categoria, double preco, String nome, Long id) {
         this.ativo = ativo;
         this.categoria = categoria;
         this.preco = preco;
@@ -50,11 +57,11 @@ public class ProdutoModel {
         this.categoria = categoria;
     }
 
-    public boolean isAtivo() {
+    public Boolean isAtivo() {
         return ativo;
     }
 
-    public void setAtivo(boolean ativo) {
+    public void setAtivo(Boolean ativo) {
         this.ativo = ativo;
     }
 }

@@ -2,9 +2,7 @@ package com.adas.crud_produtos.controller;
 
 import com.adas.crud_produtos.model.ProdutoModel;
 import com.adas.crud_produtos.service.ProdutosService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,5 +19,10 @@ public class ProdutosController {
     @GetMapping
     public List<ProdutoModel> listAll () {
         return this.produtosService.listAll();
+    }
+
+    @PostMapping("/novo")
+    public ProdutoModel addProduct(@RequestBody ProdutoModel dados ) {
+        return this.produtosService.addProduct(dados.getNome(), dados.getPreco(), dados.getCategoria());
     }
 }
