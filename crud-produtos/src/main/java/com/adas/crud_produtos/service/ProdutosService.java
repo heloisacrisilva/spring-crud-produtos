@@ -39,15 +39,30 @@ public class ProdutosService {
     }
 
     // exibir um produto
-    public Produto findOne(Long codigo) {
+    public Produto findOne(Long id) {
         for (int i = 0; i < this.listaProdutos.size(); i++) {
             Produto produtoAtual = listaProdutos.get(i);
 
-            if (produtoAtual.getId().equals(codigo)) {
+            if (produtoAtual.getId().equals(id)) {
                 return produtoAtual;
             }
         }
         throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Produto não encontrado.");
     }
 
+    // atualizar produto
+    public Produto putProduct(Long id, String novoNome, double novoPreco, String novaCategoria) {
+        for (int i = 0; i < this.listaProdutos.size(); i++) {
+            Produto produtoAtual = listaProdutos.get(i);
+
+            if (produtoAtual.getId().equals(id)) {
+                produtoAtual.setNome(novoNome);
+                produtoAtual.setPreco(novoPreco);
+                produtoAtual.setCategoria(novaCategoria);
+
+                return produtoAtual;
+            }
+        }
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Produto não encontrado.");
+    }
 }

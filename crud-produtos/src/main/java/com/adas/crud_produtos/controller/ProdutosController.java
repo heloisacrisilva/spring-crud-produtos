@@ -31,4 +31,9 @@ public class ProdutosController {
         return this.produtosService.findOne(id);
     }
 
+    @PutMapping("/{id}")
+    public Produto putProduct(@PathVariable Long id, @RequestBody Produto dados ) {
+        return this.produtosService.putProduct(id, dados.getNome(), dados.getPreco(), dados.getCategoria());
+    }
+
 }
