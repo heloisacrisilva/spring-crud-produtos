@@ -51,7 +51,7 @@ public class ProdutosService {
     }
 
     // atualizar produto
-    public Produto putProduct(Long id, String novoNome, double novoPreco, String novaCategoria) {
+    public Produto updateProduct(Long id, String novoNome, double novoPreco, String novaCategoria) {
         for (int i = 0; i < this.listaProdutos.size(); i++) {
             Produto produtoAtual = listaProdutos.get(i);
 
