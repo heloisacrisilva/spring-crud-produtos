@@ -1,37 +1,53 @@
 package com.adas.crud_produtos.service;
 
-import com.adas.crud_produtos.model.ProdutoModel;
+import com.adas.crud_produtos.model.Produto;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class ProdutosService {
-    List<ProdutoModel> listaProdutos = new ArrayList<>();
+    private final List<Produto> listaProdutos = new ArrayList<>();
 
-    Random random = new Random();
-    long qualquerLong = random.nextLong();
+   private  final AtomicLong contadorId = new AtomicLong(0);
 
     //listar os produtos
-    public List<ProdutoModel> listAll() {
+    public List<Produto> listAll() {
         return this.listaProdutos;
     }
 
     //cadastrar produto
-    public ProdutoModel addProduct(String nome, double preco, String categoria) {
-        ProdutoModel novoProduto = new ProdutoModel();
+    public Produto addProduct(String nome, double preco, String categoria) {
+        Produto novoProduto = new Produto();
 
+        novoProduto.setId(contadorId.incrementAndGet());
         novoProduto.setNome(nome);
         novoProduto.setPreco(preco);
         novoProduto.setCategoria(categoria);
         novoProduto.setAtivo(true);
-        novoProduto.setId(qualquerLong);
 
         listaProdutos.add(novoProduto);
 
         return novoProduto;
     }
+
+    // exibir um produto
+    public Produto findOne(Long codigo) {
+        for (int i = 0; i < this.listaProdutos.size(); i++) {
+            Produto produtoAtual = listaProdutos.get(i);
+
+            if (produtoAtual.getId().equals(codigo)) {
+                return produtoAtual;
+            }
+        }
+        throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Produto não encontrado.");
+    }
+
 }

@@ -1,9 +1,8 @@
 package com.adas.crud_produtos.model;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class ProdutoModel {
+public class Produto {
 
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long id;
@@ -14,10 +13,10 @@ public class ProdutoModel {
     @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Boolean ativo;
 
-    public ProdutoModel() {
+    public Produto() {
     }
 
-    public ProdutoModel(Boolean ativo, String categoria, double preco, String nome, Long id) {
+    public Produto(Boolean ativo, String categoria, double preco, String nome, Long id) {
         this.ativo = ativo;
         this.categoria = categoria;
         this.preco = preco;

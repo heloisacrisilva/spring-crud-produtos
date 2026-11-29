@@ -1,6 +1,6 @@
 package com.adas.crud_produtos.controller;
 
-import com.adas.crud_produtos.model.ProdutoModel;
+import com.adas.crud_produtos.model.Produto;
 import com.adas.crud_produtos.service.ProdutosService;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,12 +17,18 @@ public class ProdutosController {
     }
 
     @GetMapping
-    public List<ProdutoModel> listAll () {
+    public List<Produto> listAll () {
         return this.produtosService.listAll();
     }
 
     @PostMapping("/novo")
-    public ProdutoModel addProduct(@RequestBody ProdutoModel dados ) {
+    public Produto addProduct(@RequestBody Produto dados ) {
         return this.produtosService.addProduct(dados.getNome(), dados.getPreco(), dados.getCategoria());
     }
+
+    @GetMapping("/{id}")
+    public Produto findOne(@PathVariable Long id ) {
+        return this.produtosService.findOne(id);
+    }
+
 }
