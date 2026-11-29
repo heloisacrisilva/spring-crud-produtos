@@ -2,6 +2,7 @@ package com.adas.crud_produtos.controller;
 
 import com.adas.crud_produtos.model.Produto;
 import com.adas.crud_produtos.service.ProdutosService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,6 +35,11 @@ public class ProdutosController {
     @PutMapping("/{id}")
     public Produto updateProduct(@PathVariable Long id, @RequestBody Produto dados ) {
         return this.produtosService.updateProduct(id, dados.getNome(), dados.getPreco(), dados.getCategoria());
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteProduct(@PathVariable Long id ) {
+        return this.produtosService.deleteProduct(id);
     }
 
 }

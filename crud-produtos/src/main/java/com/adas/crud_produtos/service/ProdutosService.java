@@ -65,4 +65,17 @@ public class ProdutosService {
         }
         throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Produto não encontrado.");
     }
+
+    //deletar produto
+    public ResponseEntity<String> deleteProduct(Long id) {
+        for (int i = 0; i < this.listaProdutos.size(); i++) {
+            Produto produtoAtual = listaProdutos.get(i);
+
+            if (produtoAtual.getId().equals(id)) {
+                listaProdutos.remove(i);
+                return ResponseEntity.ok("Produto excluído com sucesso: " + produtoAtual.getNome());
+            }
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Produto não encontrado.");
+    }
 }
