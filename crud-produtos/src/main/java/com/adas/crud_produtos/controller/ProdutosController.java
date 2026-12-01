@@ -27,6 +27,11 @@ public class ProdutosController {
         return this.produtosService.addProduct(dados.getNome(), dados.getPreco(), dados.getCategoria());
     }
 
+    @GetMapping("/quantidade")
+    public Integer lenProducts() {
+        return this.produtosService.lenProducts();
+    }
+
     @GetMapping("/{id}")
     public Produto findOne(@PathVariable Long id ) {
         return this.produtosService.findOne(id);

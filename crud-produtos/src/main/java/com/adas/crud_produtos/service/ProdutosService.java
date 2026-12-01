@@ -25,6 +25,15 @@ public class ProdutosService {
 
     //cadastrar produto
     public Produto addProduct(String nome, double preco, String categoria) {
+
+        for (int i = 0; i < this.listaProdutos.size(); i++) {
+            Produto produtoAtual = listaProdutos.get(i);
+
+            if (produtoAtual.getNome().equals(nome)) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Já possui um produto cadastrado com este nome.");
+            }
+        }
+
         Produto novoProduto = new Produto();
 
         novoProduto.setId(contadorId.incrementAndGet());
@@ -77,5 +86,10 @@ public class ProdutosService {
             }
         }
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Produto não encontrado.");
+    }
+
+    //retornar quantidade de protudos na lista
+    public Integer lenProducts() {
+        return this.listaProdutos.size();
     }
 }
